@@ -1,0 +1,16 @@
+body {
+  background-color: #121212;
+  color: #e5e5e5;
+  font-family: 'Poppins', sans-serif;
+}
+.app-header, .app-sidebar {
+  background-color: #1e1e1e;
+}
+.app-menu__item:hover {
+  background-color: #2c2c2c;
+  text-decoration: none;
+}
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}

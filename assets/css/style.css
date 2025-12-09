@@ -1,0 +1,7 @@
+/* Dark modern tweaks */
+body { background: #0f1720; color: #e6eef8; }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border: none; }
+.table { color: #e6eef8; }
+.btn-primary { background: linear-gradient(90deg,#6a8cff,#4b6eff); border: none; }
+.form-control { background: rgba(255,255,255,0.03); color: #e6eef8; border: 1px solid rgba(255,255,255,0.06); }
+.navbar { background: rgba(10,12,15,0.6); }
