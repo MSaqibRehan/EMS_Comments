@@ -11,6 +11,8 @@ while($r = mysqli_fetch_assoc($res)) $activeMonths[] = $r;
 
 $classes = mysqli_query($conn, "SELECT * FROM classes ORDER BY id");
 $subjects = mysqli_query($conn, "SELECT * FROM subjects ORDER BY title");
+
+// Predefined comments array
 $predefinedComments = [
     'Excellent' => [
         'A truly exceptional student. Demonstrates a profound understanding of the subject matter and consistently exceeds expectations.',
@@ -33,94 +35,86 @@ $predefinedComments = [
         'Minimal effort and frequent absence or lack of submission. Performance is a serious concern.',
     ],
 ];
-
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Add / Update Comments</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-  <style>
-    .btn-primary { background-color: #238636; border: none; }
-    .btn-primary:hover { background-color: #2ea043; }
-    .btn-outline-light { color: #c9d1d9; border-color: #30363d; }
-    .btn-outline-light:hover { background-color: #30363d; }
-    table { color: #c9d1d9; }
-    table thead { background-color: #21262d; }
-    textarea.form-control { resize: vertical; min-height: 50px; }
-  </style>
-</head>
-<body>
 
-<nav class="navbar navbar-expand-lg navbar-light px-4 py-2">
-  <div class="container-fluid">
-    <span class="navbar-brand fw-semibold">Teacher Panel</span>
-    <div class="d-flex align-items-center gap-2">
-      <span class="text-muted small"><?= htmlspecialchars($user['name']) ?></span>
-      <a href="../auth/logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+<?php include '../includes/header.php'; ?>
+<?php include '../includes/sidebar.php'; ?>
+
+<main class="app-content p-4">
+  <div class="app-title mb-4">
+    <div>
+      <h1><i class="bi bi-pencil-square"></i> Add / Update Comments</h1>
+      <p>Select a class and subject to enter student remarks</p>
     </div>
   </div>
-</nav>
 
-<div class="container py-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="fw-semibold">Add / Update Comments</h3>
+  <div class="container-fluid p-0">
+    
+    <?php if(empty($activeMonths)): ?>
+      <div class="alert alert-warning shadow-sm"><i class="bi bi-exclamation-triangle"></i> No active month found. Please contact the admin.</div>
+    <?php endif; ?>
+
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-white py-3">
+        <h5 class="card-title m-0"><i class="bi bi-filter"></i> Selection Filters</h5>
+      </div>
+      <div class="card-body">
+        <form id="selectorForm" class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fw-bold">Month</label>
+            <select id="month_entry" name="month_entry" class="form-select" required>
+              <option value="">-- Select Month --</option>
+              <?php foreach($activeMonths as $m): ?>
+                <option value="<?=$m['id']?>"><?=htmlspecialchars($m['title'] ?: ($m['year'].'-'.$m['month']))?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">Class</label>
+            <select id="class_id" name="class_id" class="form-select" required>
+              <option value="">-- Select Class --</option>
+              <?php while($c=mysqli_fetch_assoc($classes)): ?>
+                <option value="<?=$c['id']?>"><?=htmlspecialchars($c['title'])?></option>
+              <?php endwhile; ?>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">Section (Optional)</label>
+            <select id="section_id" name="section_id" class="form-select">
+              <option value="">All Sections</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">Subject</label>
+            <select id="subject_id" name="subject_id" class="form-select" required>
+              <option value="">-- Select Subject --</option>
+              <?php while($s=mysqli_fetch_assoc($subjects)): ?>
+                <option value="<?=$s['id']?>"><?=htmlspecialchars($s['title'])?></option>
+              <?php endwhile; ?>
+            </select>
+          </div>
+          <div class="col-12 text-end">
+            <button id="loadStudents" class="btn btn-primary px-4">
+                <i class="bi bi-search"></i> Load Students
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="studentsContainer"></div>
+
   </div>
+</main>
 
-  <?php if(empty($activeMonths)): ?>
-    <div class="alert alert-warning mt-3">No active month found. Please contact the admin.</div>
-  <?php endif; ?>
+<?php include '../includes/footer.php'; ?>
 
-  <div class="card p-3 mt-3">
-    <form id="selectorForm" class="row g-3">
-      <div class="col-md-3">
-        <label class="form-label">Month</label>
-        <select id="month_entry" name="month_entry" class="form-select" required>
-          <option value="">-- select month --</option>
-          <?php foreach($activeMonths as $m): ?>
-            <option value="<?=$m['id']?>"><?=htmlspecialchars($m['title'] ?: ($m['year'].'-'.$m['month']))?></option>
-          <?php endforeach; ?>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label">Class</label>
-        <select id="class_id" name="class_id" class="form-select" required>
-          <option value="">-- select class --</option>
-          <?php while($c=mysqli_fetch_assoc($classes)): ?>
-            <option value="<?=$c['id']?>"><?=htmlspecialchars($c['title'])?></option>
-          <?php endwhile; ?>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label">Section (optional)</label>
-        <select id="section_id" name="section_id" class="form-select">
-          <option value="">All Sections</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label">Subject</label>
-        <select id="subject_id" name="subject_id" class="form-select" required>
-          <option value="">-- select subject --</option>
-          <?php while($s=mysqli_fetch_assoc($subjects)): ?>
-            <option value="<?=$s['id']?>"><?=htmlspecialchars($s['title'])?></option>
-          <?php endwhile; ?>
-        </select>
-      </div>
-      <div class="col-12">
-        <button id="loadStudents" class="btn btn-primary mt-2 w-100">Load Students</button>
-      </div>
-    </form>
-  </div>
-
-  <div id="studentsContainer" class="mt-4"></div>
-</div>
-
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script>
 const PREDEFINED_COMMENTS = <?= json_encode($predefinedComments) ?>;
 
 $(function(){
+  // 1. Load Sections based on Class
   $('#class_id').on('change', function(){
     var class_id = $(this).val();
     $('#section_id').html('<option value="">All Sections</option>');
@@ -134,6 +128,7 @@ $(function(){
     }, 'json');
   });
 
+  // 2. Load Students
   $('#loadStudents').on('click', function(e){
     e.preventDefault();
     var payload = {
@@ -147,75 +142,91 @@ $(function(){
       return;
     }
 
-    $('#studentsContainer').html('<div class="text-center mt-4"><div class="spinner-border text-primary"></div></div>');
+    $('#studentsContainer').html('<div class="text-center mt-5"><div class="spinner-border text-primary"></div><p class="mt-2 text-muted">Loading students...</p></div>');
+    
     $.post('../ajax_get_students.php', payload, function(resp){
       if(!resp.success){
-        $('#studentsContainer').html('<div class="alert alert-danger">'+resp.message+'</div>');
+        $('#studentsContainer').html('<div class="alert alert-danger shadow-sm">'+resp.message+'</div>');
         return;
       }
+      
       var html = '<form id="commentsForm">';
       html += '<input type="hidden" name="month_entry" value="'+payload.month_entry+'">';
       html += '<input type="hidden" name="class_id" value="'+payload.class_id+'">';
       html += '<input type="hidden" name="section_id" value="'+(payload.section_id||'')+'">';
       html += '<input type="hidden" name="subject_id" value="'+payload.subject_id+'">';
-      html += '<div class="card p-3 mt-3"><h5 class="mb-3">Student Comments</h5>';
-      html += '<table class="table table-hover align-middle">';
-      html += '<thead><tr><th>Roll</th><th>Name</th><th>Comment Options</th><th>Comment Text</th><th>Action</th></tr></thead><tbody>';
+      
+      html += '<div class="card shadow-sm border-0 mb-5">';
+      html += '<div class="card-header bg-white py-3"><h5 class="mb-0">Student List & Comments</h5></div>';
+      html += '<div class="card-body p-0">';
+      html += '<div class="table-responsive">';
+      html += '<table class="table table-striped table-hover align-middle mb-0">';
+      
+      // --- UPDATED TABLE HEADER WITH FATHER NAME ---
+      html += '<thead class="table-light"><tr>';
+      html += '<th style="width:8%">Roll</th>';
+      html += '<th style="width:15%">Name</th>';
+      html += '<th style="width:15%">Father Name</th>'; // Added Column
+      html += '<th style="width:22%">Input Method</th>';
+      html += '<th style="width:30%">Comment</th>';
+      html += '<th style="width:10%">Action</th>';
+      html += '</tr></thead><tbody>';
 
       var categories = Object.keys(PREDEFINED_COMMENTS);
 
       resp.data.forEach(function(st){
         var commentVal = st.comment ? st.comment : '';
         var safe = $('<div/>').text(commentVal).html();
-        html += '<tr data-student="'+st.id+'">';
-        html += '<td>'+(st.roll_no||'')+'</td>';
-        html += '<td>'+$('<div/>').text(st.name).html()+'</td>';
         
-        // Column for selection controls
+        html += '<tr data-student="'+st.id+'">';
+        
+        // Roll No
+        html += '<td class="fw-bold text-center">'+(st.roll_no||'-')+'</td>';
+        
+        // Name
+        html += '<td class="fw-bold text-primary">'+$('<div/>').text(st.name).html()+'</td>';
+        
+        // Father Name (Added Data)
+        html += '<td>'+$('<div/>').text(st.father_name || '-').html()+'</td>';
+        
+        // Controls
         html += '<td>';
-        html += '<div class="form-check">';
-        html += '<input class="form-check-input commentTypeRadio" type="radio" name="commentType_'+st.id+'" id="predefined_'+st.id+'" value="predefined" checked>';
-        html += '<label class="form-check-label" for="predefined_'+st.id+'">Predefined</label>';
-        html += '</div>';
-        html += '<div class="form-check">';
-        html += '<input class="form-check-input commentTypeRadio" type="radio" name="commentType_'+st.id+'" id="custom_'+st.id+'" value="custom">';
-        html += '<label class="form-check-label" for="custom_'+st.id+'">Custom</label>';
+        html += '<div class="d-flex gap-3 mb-2">';
+        html += '<div class="form-check"><input class="form-check-input commentTypeRadio" type="radio" name="commentType_'+st.id+'" id="predefined_'+st.id+'" value="predefined" checked><label class="form-check-label" for="predefined_'+st.id+'">Predefined</label></div>';
+        html += '<div class="form-check"><input class="form-check-input commentTypeRadio" type="radio" name="commentType_'+st.id+'" id="custom_'+st.id+'" value="custom"><label class="form-check-label" for="custom_'+st.id+'">Custom</label></div>';
         html += '</div>';
 
-        // **MODIFICATION**: Group predefined selects in a div for easy hiding/showing
-        html += '<div class="predefined-controls mt-2" id="predefinedControls_'+st.id+'">';
-        html += '<select class="form-select mb-2 commentCategory" data-student="'+st.id+'">';
-        html += '<option value="">-- Select Category --</option>';
-        categories.forEach(function(cat){
-          html += '<option value="'+cat+'">'+cat+'</option>';
-        });
+        html += '<div class="predefined-controls" id="predefinedControls_'+st.id+'">';
+        html += '<select class="form-select form-select-sm mb-2 commentCategory" data-student="'+st.id+'"><option value="">-- Category --</option>';
+        categories.forEach(function(cat){ html += '<option value="'+cat+'">'+cat+'</option>'; });
         html += '</select>';
-        html += '<select class="form-select commentList d-none" data-student="'+st.id+'">';
-        html += '<option value="">-- Select Comment --</option>';
-        html += '</select>';
+        
+        html += '<select class="form-select form-select-sm commentList d-none" data-student="'+st.id+'"><option value="">-- Select Comment --</option></select>';
         html += '</div>';
         html += '</td>';
         
-        // Column for comment textarea
-        html += '<td><textarea class="form-control commentField" name="comment_'+st.id+'" rows="2">'+safe+'</textarea></td>';
-        html += '<td><button class="btn btn-sm btn-success saveBtn" data-student="'+st.id+'">Save</button></td></tr>';
+        // Text Area
+        html += '<td><textarea class="form-control commentField" name="comment_'+st.id+'" rows="3" placeholder="Select a comment or type here...">'+safe+'</textarea></td>';
+        
+        // Save Button
+        html += '<td><button class="btn btn-sm btn-success w-100 saveBtn" data-student="'+st.id+'"><i class="bi bi-save"></i> Save</button></td>';
+        html += '</tr>';
       });
-      html += '</tbody></table></div></form>';
+      
+      html += '</tbody></table></div></div></div></form>';
       $('#studentsContainer').html(html);
 
-      // **MODIFICATION**: Simplified and corrected initial state logic
+      // Initial State Logic
       $('tr[data-student]').each(function() {
           var studentId = $(this).data('student');
           var commentField = $('.commentField[name="comment_'+studentId+'"]');
           var predefinedControls = $('#predefinedControls_' + studentId);
 
           if (commentField.val().trim() !== '') {
-              // If there's an existing comment, switch to custom mode
               $('#custom_' + studentId).prop('checked', true);
               predefinedControls.hide();
               commentField.prop('disabled', false);
           } else {
-              // Default to predefined mode for new comments
               $('#predefined_' + studentId).prop('checked', true);
               predefinedControls.show();
               commentField.prop('disabled', true);
@@ -225,36 +236,34 @@ $(function(){
     }, 'json');
   });
   
-  // Handle Category Selection
- $(document).on('change', '.commentCategory', function(){
-    var studentId = $(this).data('student');
-    var category = $(this).val();
-    var commentList = $('.commentList[data-student="'+studentId+'"]');
-    var commentField = $('.commentField[name="comment_'+studentId+'"]');
+  // 3. Handle Category Selection
+  $(document).on('change', '.commentCategory', function(){
+    var studentId = $(this).data('student');
+    var category = $(this).val();
+    var commentList = $('.commentList[data-student="'+studentId+'"]');
+    var commentField = $('.commentField[name="comment_'+studentId+'"]');
 
-    commentList.html('<option value="">-- Select Comment --</option>');
-    commentList.addClass('d-none');
-    commentField.val(''); // Clear the textarea
+    commentList.html('<option value="">-- Select Comment --</option>');
+    commentList.addClass('d-none');
+    commentField.val(''); 
 
-    if(category && PREDEFINED_COMMENTS[category]){
-      PREDEFINED_COMMENTS[category].forEach(function(comment, index){
-        // **MODIFICATION HERE**
-        // Use the full comment text as the option's value AND its visible text.
-        var safeComment = $('<div/>').text(comment).html(); // HTML escape for safety
-        commentList.append('<option value="'+safeComment+'">'+safeComment+'</option>');
-      });
-      commentList.removeClass('d-none');
-    }
-});
+    if(category && PREDEFINED_COMMENTS[category]){
+      PREDEFINED_COMMENTS[category].forEach(function(comment){
+        var safeComment = $('<div/>').text(comment).html();
+        commentList.append('<option value="'+safeComment+'">'+safeComment+'</option>');
+      });
+      commentList.removeClass('d-none');
+    }
+  });
 
-  // Handle Specific Comment Selection
+  // 4. Handle Specific Comment Selection
   $(document).on('change', '.commentList', function(){
     var studentId = $(this).data('student');
     var selectedComment = $(this).val();
     $('.commentField[name="comment_'+studentId+'"]').val(selectedComment);
   });
 
-  // **MODIFICATION**: Handle Radio Button Toggle with show/hide
+  // 5. Handle Radio Toggle
   $(document).on('change', '.commentTypeRadio', function(){
     var studentId = $(this).closest('tr').data('student');
     var type = $(this).val();
@@ -262,30 +271,27 @@ $(function(){
     var predefinedControls = $('#predefinedControls_' + studentId);
     
     if (type === 'custom') {
-      commentField.prop('disabled', false).val('').focus(); // Enable and clear field
-      predefinedControls.hide(); // Hide the dropdowns
-    } else { // 'predefined'
-      commentField.prop('disabled', true).val(''); // Disable and clear field
-      predefinedControls.show(); // Show the dropdowns
-      // Reset dropdowns
+      commentField.prop('disabled', false).val('').focus();
+      predefinedControls.hide(); 
+    } else { 
+      commentField.prop('disabled', true).val('');
+      predefinedControls.show();
       predefinedControls.find('.commentCategory').val('');
       predefinedControls.find('.commentList').html('<option value="">-- Select Comment --</option>').addClass('d-none');
     }
   });
   
-  // Existing Save Button Handler (no changes needed here)
+  // 6. Save Button Logic
   $(document).on('click', '.saveBtn', function(e){
     e.preventDefault();
     var tr = $(this).closest('tr');
     var student_id = tr.data('student');
     var comment = tr.find('.commentField').val();
     
-    // Validation check: if in predefined mode, a comment must be selected.
     if ($('#predefined_' + student_id).is(':checked') && !comment) {
         alert('Please select a predefined comment from the list.');
         return;
     }
-    
     if (!comment.trim()) {
         alert('Comment cannot be empty.');
         return;
@@ -300,24 +306,24 @@ $(function(){
       comment: comment
     };
     var btn = $(this);
-    btn.prop('disabled', true).text('Saving...');
+    var originalIcon = btn.html();
+    
+    btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
+    
     $.post('../ajax_save_comment.php', payload, function(resp){
-      btn.prop('disabled', false).text('Save');
       if(resp.success){
-        btn.removeClass('btn-success').addClass('btn-outline-success').text('Saved');
+        btn.removeClass('btn-success').addClass('btn-outline-success').html('<i class="bi bi-check-lg"></i> Saved');
         setTimeout(function(){
-          btn.addClass('btn-success').removeClass('btn-outline-success').text('Save');
+          btn.prop('disabled', false).addClass('btn-success').removeClass('btn-outline-success').html('<i class="bi bi-save"></i> Save');
         }, 1500);
       } else {
+        btn.prop('disabled', false).html(originalIcon);
         alert(resp.message || 'Save failed');
       }
     }, 'json').fail(function(){
-      btn.prop('disabled', false).text('Save');
+      btn.prop('disabled', false).html(originalIcon);
       alert('A server error occurred. Please try again.');
     });
   });
 });
 </script>
-
-</body>
-</html>

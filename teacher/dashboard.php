@@ -1,5 +1,5 @@
 <?php
-// Core PHP logic remains at the top to ensure variables are defined before includes run
+// Core PHP logic remains at the top
 require_once __DIR__ . '/../helpers.php';
 require_login();
 $user = current_user();
@@ -13,7 +13,6 @@ $conn = db_connect();
 <main class="app-content p-4">
   <div class="app-title mb-4">
     <div>
-      <!-- Dynamic dashboard title for the Teacher role -->
       <h1><i class="bi bi-person-badge"></i> Teacher Dashboard</h1>
       <p>Welcome back, <?=htmlspecialchars($user['name'])?>. Manage your student comments below.</p>
     </div>
@@ -21,7 +20,6 @@ $conn = db_connect();
 
   <div class="row">
     
-    <!-- Welcome Card (Adapting the original welcome message into a dedicated info panel) -->
     <div class="col-12 mb-4">
         <div class="p-4 bg-light text-dark rounded-3 shadow-sm">
             <h3 class="h4">System Status</h3>
@@ -29,7 +27,6 @@ $conn = db_connect();
         </div>
     </div>
 
-    <!-- Original Content: Add / Update Comments Link -->
     <div class="col-md-6 col-lg-4 mb-4">
         <a class="card p-4 text-decoration-none bg-primary text-white shadow-lg h-100 transition-shadow hover:shadow-xl" href="add_comments.php">
             <div class="d-flex align-items-center">
@@ -42,7 +39,18 @@ $conn = db_connect();
         </a>
     </div>
 
-    <!-- Example Card: View Submitted Reports (for a fuller dashboard look) -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a class="card p-4 text-decoration-none bg-info text-white shadow-lg h-100 transition-shadow hover:shadow-xl" href="../admin/manage_students.php">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-people-fill me-3" style="font-size: 2rem;"></i>
+                <div>
+                    <h5 class="card-title mb-1">Manage Students</h5>
+                    <p class="card-text small opacity-75 mb-0">View student lists and class details.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
     <div class="col-md-6 col-lg-4 mb-4">
         <div class="card p-4 text-decoration-none bg-success text-white shadow-lg h-100 transition-shadow">
             <div class="d-flex align-items-center">
@@ -55,7 +63,6 @@ $conn = db_connect();
         </div>
     </div>
 
-    <!-- Logout Card (since the original page had a visible logout link) -->
     <div class="col-md-6 col-lg-4 mb-4">
         <a class="card p-4 text-decoration-none bg-danger text-white shadow-lg h-100 transition-shadow hover:shadow-xl" href="../auth/logout.php">
             <div class="d-flex align-items-center">

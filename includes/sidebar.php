@@ -35,6 +35,12 @@
         </a>
       </li>
     <?php endif; ?>
+    <li>
+        <a class="app-menu__item" href="../admin/manage_students.php">
+          <i class="app-menu__icon bi bi-person-badge"></i>
+          <span class="app-menu__label">Manage Students</span>
+        </a>
+      </li>
 
     <?php if ($role == 'admin' || $role == 'superadmin'): ?>
       <li>
@@ -56,12 +62,7 @@
           <span class="app-menu__label">Manage Subjects</span>
         </a>
       </li>
-      <li>
-        <a class="app-menu__item" href="../admin/manage_students.php">
-          <i class="app-menu__icon bi bi-person-badge"></i>
-          <span class="app-menu__label">Manage Students</span>
-        </a>
-      </li>
+      
       <li>
         <a class="app-menu__item" href="../admin/generate_report.php">
           <i class="app-menu__icon bi bi-file-earmark-pdf"></i>
