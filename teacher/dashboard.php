@@ -52,7 +52,8 @@ $conn = db_connect();
     </div>
 
     <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card p-4 text-decoration-none bg-success text-white shadow-lg h-100 transition-shadow">
+        
+            <a class="card p-4 text-decoration-none bg-success text-white shadow-lg h-100 transition-shadow hover:shadow-xl" href="view_reports.php">
             <div class="d-flex align-items-center">
                 <i class="bi bi-list-check me-3" style="font-size: 2rem;"></i>
                 <div>
@@ -60,7 +61,8 @@ $conn = db_connect();
                     <p class="card-text small opacity-75 mb-0">Check the status of all your completed comment sets.</p>
                 </div>
             </div>
-        </div>
+            </a>
+        
     </div>
 
     <div class="col-md-6 col-lg-4 mb-4">

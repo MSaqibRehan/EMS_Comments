@@ -15,7 +15,7 @@ if($section_id !== '' && $section_id !== null){
     $sec = intval($section_id);
     $sec_where = " AND s.section_id = $sec ";
 }
-$q = "SELECT s.id, s.roll_no, s.name, s.class_id, s.section_id,
+$q = "SELECT s.id, s.roll_no, s.name,s.father_name, s.class_id, s.section_id,
     (SELECT comment FROM comments c WHERE c.month_entry_id=$month_entry AND c.student_id=s.id AND c.subject_id=$subject_id LIMIT 1) as comment
     FROM students s
     WHERE s.class_id = $class_id $sec_where

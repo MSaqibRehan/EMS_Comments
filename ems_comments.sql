@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 09, 2025 at 11:19 PM
+-- Generation Time: Dec 10, 2025 at 05:22 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -85,7 +85,12 @@ INSERT INTO `comments` (`id`, `month_entry_id`, `class_id`, `section_id`, `subje
 (11, 1, 8, NULL, 2, 3, 2, 'm', '2025-10-07 18:20:01', NULL),
 (12, 1, 8, NULL, 2, 3, 3, 'm', '2025-10-07 18:20:01', NULL),
 (13, 1, 8, 6, 4, 3, 2, 'A truly exceptional student. Demonstrates a profound understanding of the subject matter and consistently exceeds expectations.', '2025-11-30 16:41:40', '2025-11-30 16:44:16'),
-(14, 1, 6, NULL, 4, 3, 4, 'asdasdad', '2025-12-09 17:56:06', NULL);
+(14, 1, 6, NULL, 4, 3, 4, 'asdasdad', '2025-12-09 17:56:06', NULL),
+(15, 2, 8, NULL, 10, 3, 1, 'A truly exceptional student. Demonstrates a profound understanding of the subject matter and consistently exceeds expectations.', '2025-12-10 00:54:23', NULL),
+(16, 2, 8, NULL, 10, 3, 2, 'qwertyuio', '2025-12-10 00:54:49', NULL),
+(17, 2, 8, NULL, 10, 3, 3, 'Performance is satisfactory, but there are areas that require more attention. Needs to focus on improving consistency.', '2025-12-10 00:54:56', NULL),
+(18, 2, 8, NULL, 11, 3, 1, 'test', '2025-12-10 01:43:44', NULL),
+(19, 2, 8, NULL, 4, 4, 1, 'A truly exceptional student. Demonstrates a profound understanding of the subject matter and consistently exceeds expectations.', '2025-12-10 02:36:23', NULL);
 
 -- --------------------------------------------------------
 
@@ -108,7 +113,8 @@ CREATE TABLE `month_entries` (
 --
 
 INSERT INTO `month_entries` (`id`, `year`, `month`, `title`, `created_by`, `created_at`, `is_active`) VALUES
-(1, 2025, 10, 'September 2025', 1, '2025-10-07 21:17:01', 'Y');
+(1, 2025, 10, 'September 2025', 1, '2025-10-07 21:17:01', 'N'),
+(2, 2025, 11, 'November 2025', 2, '2025-12-10 04:48:14', 'Y');
 
 -- --------------------------------------------------------
 
@@ -133,7 +139,10 @@ INSERT INTO `sections` (`id`, `class_id`, `title`) VALUES
 (4, 8, 'BM'),
 (5, 8, 'BE'),
 (6, 8, 'Girls'),
-(7, 8, 'Boys');
+(7, 8, 'Boys'),
+(8, 2, 'Apples'),
+(9, 2, 'Orange'),
+(10, 2, 'Peaches');
 
 -- --------------------------------------------------------
 
@@ -168,7 +177,8 @@ INSERT INTO `students` (`id`, `gr_no`, `roll_no`, `name`, `father_name`, `dob`, 
 (5, '234', '333', 'asdasd', 'asdsad', '2025-12-09', '2025-12-08', 'Shah Lateef', 6, 7, NULL, '2025-12-09 21:40:10'),
 (6, '234', '333', 'asdasd', 'asdsad', '2025-12-09', '2025-12-08', 'Shah Lateef', 6, 7, NULL, '2025-12-09 21:40:13'),
 (7, '234', '333', 'asdasd', 'asdsad', '2025-12-09', '2025-12-08', 'Shah Lateef', 6, 7, NULL, '2025-12-09 21:42:01'),
-(8, '22', '22', 'asd', 'Muhammad Latif Butt', '2025-12-02', '2025-12-04', 'Shahbaz', 10, 7, NULL, '2025-12-09 21:42:22');
+(8, '22', '22', 'asd', 'Muhammad Latif Butt', '2025-12-02', '2025-12-04', 'Shahbaz', 10, 7, NULL, '2025-12-09 21:42:22'),
+(9, '123', '567', 'Ali', 'Ahmed', '2007-06-13', '2020-02-19', 'Shah Lateef', 2, 8, NULL, '2025-12-10 06:28:31');
 
 -- --------------------------------------------------------
 
@@ -191,7 +201,12 @@ INSERT INTO `subjects` (`id`, `title`) VALUES
 (3, 'Science'),
 (4, 'Computer'),
 (5, 'Pakistan Studies'),
-(6, 'Islamiyat');
+(6, 'Islamiyat'),
+(7, 'Urdu'),
+(8, 'Sindhi'),
+(9, 'Physics'),
+(10, 'Chemistry'),
+(11, 'Biology');
 
 -- --------------------------------------------------------
 
@@ -220,7 +235,7 @@ CREATE TABLE `users` (
   `email` varchar(150) NOT NULL,
   `password` varchar(255) NOT NULL,
   `role` enum('superadmin','admin','teacher') NOT NULL,
-  `status` enum('0','1') NOT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -229,9 +244,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `f_name`, `email`, `password`, `role`, `status`, `created_at`) VALUES
-(1, 'Super Admin', '', 'superadmin@school.local', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'superadmin', '1', '2025-10-07 21:09:26'),
-(2, 'Admin HOD', '', 'admin@ems', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'admin', '1', '2025-10-07 21:09:26'),
-(3, 'Ali Teacher', '', 'ali@school.local', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'teacher', '1', '2025-10-07 21:09:26');
+(1, 'Super Admin', '', 'superadmin@school.local', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'superadmin', 1, '2025-10-07 21:09:26'),
+(2, 'Admin HOD', '', 'admin@ems', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'admin', 1, '2025-10-07 21:09:26'),
+(3, 'Ali Teacher', '', 'ali@school.local', '$2y$10$pHw1svOYknJJDrC/sMk2HO2rOU8np7Ccc/tSq6mRv2XPg2AfHeZW6', 'teacher', 1, '2025-10-07 21:09:26'),
+(4, 'Saqib Rehan', 'Afzal Rehan', 'saqibrehan587@gmail.com', '$2y$10$qAeemA8QheHUeKSL/dfQxO6pWqm.fKqsHMh2w/jZfeTWfS8RayJuG', 'teacher', 0, '2025-12-10 06:22:52'),
+(5, 'qwe', 'qwe', 'qwe@admin.com', '$2y$10$QlWoT0sxPj/zLOJ1UyaWFu.CdRI7iJmHTLSkLUUn3UDApTy8a2dE.', 'teacher', 1, '2025-12-10 07:24:15');
 
 --
 -- Indexes for dumped tables
@@ -314,31 +331,31 @@ ALTER TABLE `classes`
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `month_entries`
 --
 ALTER TABLE `month_entries`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `sections`
 --
 ALTER TABLE `sections`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `subjects`
 --
 ALTER TABLE `subjects`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `teacher_assignments`
@@ -350,7 +367,7 @@ ALTER TABLE `teacher_assignments`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables

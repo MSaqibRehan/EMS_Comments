@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../helpers.php';
 require_login();
 $user = current_user();
-// if($user['role']!=='teacher') die('Access denied');
 $conn = db_connect();
 
 $activeMonths = [];
@@ -12,8 +11,10 @@ while($r = mysqli_fetch_assoc($res)) $activeMonths[] = $r;
 $classes = mysqli_query($conn, "SELECT * FROM classes ORDER BY id");
 $subjects = mysqli_query($conn, "SELECT * FROM subjects ORDER BY title");
 
-// Predefined comments array
-$predefinedComments = [
+// --- 1. DEFINING COMMENT SETS ---
+
+// Set A: Generic (Standard)
+$genericComments = [
     'Excellent' => [
         'A truly exceptional student. Demonstrates a profound understanding of the subject matter and consistently exceeds expectations.',
         'Outstanding work this month. Shows high levels of effort and engagement in all activities.',
@@ -34,6 +35,123 @@ $predefinedComments = [
         'Major difficulties observed in the subject. Immediate intervention and consistent study are required.',
         'Minimal effort and frequent absence or lack of submission. Performance is a serious concern.',
     ],
+];
+
+// Set B: Science Specific
+$scienceComments = [
+    'Positive Comments' => [
+        'Shows keen interest in Science experiments and subject.',
+        'Shows creativity in designing and executing experiments.',
+        'Works well independently to complete science activities.',
+        'Works well with other students to complete group science activities.',
+        'Has strong analytical and problem solving skills.',
+        'Displays a high level of critical thinking in scientific discussion and assignments.',
+    ],
+    'Needs Improvement' => [
+        'Has worked hard in Science, however his/her progress has been slower than I would have expected.',
+        'Has difficulty retaining science terms and concepts.',
+        'Still needs strengthening in the concept of Science.',
+        'Should work on asking more insightful questions in class.',
+        'Should work on more on scientific problem-solving skills.',
+    ]
+];
+
+// Set C: Urdu Specific
+$urduComments = [
+    'Positive Comments' => [
+        'ان کا کام دن بدن بہتر ہوتا جا رہا ہے',
+        'آپ سمجھ بوجھ رکھنے والے طالب علم ہیں اور اپنا کام ہمیشہ وقت پر ختم کرتے ہیں',
+        'ذہین طالب علم اپنا کام ہمیشہ وقت پر ختم کرنے والے ذمہ دار اور قابل تحسین کارکردگی کا مظاہرہ کرتے ہیں ۔'
+    ],
+    'Needs Improvement' => [
+        'لکھنے کی صلاحیت پر توجہ دیجئے۔ املا بہتر کرنے کی گنجائش ہے۔',
+        'خوشخط اور صاف لکھنے کی طرف توجہ دیجئے',
+        'دندانے ،نقطے شوشے اور الفاظ کے درمیان مناسب فاصلہ رکھ کر لکھنے کی ضرورت ہے',
+        'جملوں کی ساخت پر اور ربط و تسلسل پر توجہ دیجئے',
+        'تخلیقی صلاحیت پر توجہ دینے کی ضرورت ہے',
+        'مجموعی طور پر توجہ دینے کی ضرورت ہے',
+        'جماعت میں توجہ سے نہیں سنتے۔ رویہ غیر ذمہ دارانہ ہے ۔',
+        'گھر کا کام اور جماعت کا کام توجہ سے نہیں کیا جاتا اور باقاعدگی سے نہیں کرتے',
+        'کمرہ جماعت میں جب پڑھایا جاتا ہے تو توجہ کم ہوتی ہے اور سوالات کرنے سے ہچکچاتے ہیں',
+        'جماعت میں کی جانے والی سرگرمیوں میں حصہ نہیں لیتے',
+        'جماعتی سرگرمیوں اور جماعت کا کام کرنے کے حوالے سے لاپرواہی برتنے ہیں توجہ کی ضرورت ہے',
+        'غیر حاضر رہتے ہیں جس کی وجہ سے پڑھائی کا حرج ہوتا ہے',
+        'اساتذہ , ہم جماعت اور دیگر طلباء کے ساتھ رویہ بہتر کرنے کی ضرورت ہے.تابعدار نہیں ہے اساتدہ کی بات غور سے نہیں سنتے',
+        'ٹائم مینجمنٹ پر توجہ دینے کی ضرورت ہے اور خود کو ارگنائز کرنے کی ضرورت ہے',
+        'لکھنے میں روانی نہیں ہے جس کی وجہ سے جماعت کا کام رہ جاتا ہے۔',
+        'پڑھنے کی صلاحیت پر مزید توجہ درکار ہے تلفظ روانی اور پہچان میں بہتری لانے کی گنجائش ہے',
+        'قواعد اور ذخیرہ الفاظ پر مزید توجہ درکار ہے'
+    ]
+];
+
+// Set D: Pakistan Studies
+$pakStudiesComments = [
+    'Performance Feedback' => [
+        'You are a brilliant student.',
+        'You should work hard to get good marks.',
+        'You are a capable student to improve your studies but your continuous focus is required.',
+        'You need to put serious efforts to upgrade your result.',
+        'You are good in studies but your behavior needs to be improved.'
+    ]
+];
+
+// Set E: English
+$englishComments = [
+    'Positive Behavior' => [
+        'Is confident, positive and a great role model for the classmates.',
+        'Has shown excellent ability to set goals and be persistent in achieving them.',
+        'Is interested in his/her own learning, listens attentively, and makes a solid effort to avoid distractions.',
+        'Is accountable and responsible. He/she makes smart decisions, admits mistakes and listens to opportunities to improve.',
+        'Relates well to classmates and is appreciative of different perspectives and experiences.',
+        'Manages his/her emotions maturely and responds to feedback appropriately.',
+        'Always looks for ways to be helpful in the classroom.',
+        'Is dependable and reliable, follows directions effectively.',
+        'Is thoughtful, insightful and thorough in written and verbal communication.',
+        'Works well with classmates in group work and often takes a leadership role.',
+        'Shows maturity when solving problems with classmates and uses good communication.',
+        'Excels at applying what he/she learns in the classroom to real-world situations.',
+        'Is an enthusiastic member of the class and shows willingness to learn.',
+        'Is focused in class and willingly participates in group discussion.',
+        'Is very conscientious and shows excellent effort and care with daily work.',
+        'Has done a great job facing and overcoming big challenges this year.',
+        'Listens to and follows directions precisely and attentively.'
+    ],
+    'Needs Improvement' => [
+        'Is encouraged to demonstrate more responsible attitudes and behavior in the classroom.',
+        'Needs to show more appropriate behavior when interacting with classmates.',
+        'Needs to pay attention to the use of appropriate language at all times.',
+        'Requires encouragement to listen attentively during group sharing times.',
+        'Needs to listen to directions more attentively during lessons.',
+        'Would benefit from showing a greater desire to contribute ideas in class.',
+        'Needs frequent reminders to be attentive during instructions and lessons.',
+        'Needs to improve his/her cooperation in group settings.',
+        'Needs to improve on working independently and be sure to ask for assistance only when it is needed.',
+        'Often struggles to focus in class, which harms the ability to engage well with class activities.',
+        'Is encouraged to use time wisely to finish tasks in the time required.',
+        'He consistently needs reminders to use time effectively.'
+    ],
+    'Reading & Writing Skills' => [
+        'He is able to offer direct responses to his/her readings and supports ideas with sound reasoning.',
+        'He is learning to offer more direct responses to his reading experiences supported by reasons.',
+        'Needs frequent support to offer direct responses to his/her reading experiences.',
+        'Shows good ability when completing reading comprehension tests.',
+        'He would benefit from extra practice with reading aloud and discussion of content.',
+        'He consistently demonstrates comprehension of short spoken texts by answering questions.',
+        'He consistently reads grade-level material independently.',
+        'He uses good editing skills and correctly places capitals, quotation marks, and punctuation.',
+        'He is doing a good job of breaking a story into paragraphs.',
+        'He determines various forms of writing and identifies important ideas through insightful questions.',
+        'He is able to analyze character actions, story plots, and shows strong fluency with reading.'
+    ]
+];
+
+// Bundle them for JavaScript
+$allCommentsData = [
+    'generic' => $genericComments,
+    'science' => $scienceComments,
+    'urdu'    => $urduComments,
+    'pak_studies' => $pakStudiesComments,
+    'english' => $englishComments
 ];
 ?>
 
@@ -111,10 +229,14 @@ $predefinedComments = [
 
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 <script>
-const PREDEFINED_COMMENTS = <?= json_encode($predefinedComments) ?>;
+// 1. Pass all comment sets to JS
+const ALL_COMMENTS_DATA = <?= json_encode($allCommentsData) ?>;
+let CURRENT_ACTIVE_COMMENTS = {}; // Will hold the set selected based on subject
+let IS_URDU = false;
 
 $(function(){
-  // 1. Load Sections based on Class
+  
+  // Load Sections
   $('#class_id').on('change', function(){
     var class_id = $(this).val();
     $('#section_id').html('<option value="">All Sections</option>');
@@ -128,7 +250,7 @@ $(function(){
     }, 'json');
   });
 
-  // 2. Load Students
+  // Load Students & Setup Comments
   $('#loadStudents').on('click', function(e){
     e.preventDefault();
     var payload = {
@@ -137,9 +259,37 @@ $(function(){
       section_id: $('#section_id').val(),
       subject_id: $('#subject_id').val()
     };
+    
+    // Validation
     if(!payload.month_entry || !payload.class_id || !payload.subject_id){
       alert('Please select month, class, and subject.');
       return;
+    }
+
+    // --- LOGIC TO SELECT COMMENT SET ---
+    var subjectText = $("#subject_id option:selected").text().toLowerCase();
+    IS_URDU = false; // Reset flag
+
+    // 1. Science
+    if (subjectText.includes('science') || subjectText.includes('bio') || subjectText.includes('physics') || subjectText.includes('chem')) {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['science'];
+    } 
+    // 2. Urdu
+    else if (subjectText.includes('urdu')) {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['urdu'];
+        IS_URDU = true;
+    } 
+    // 3. Pakistan Studies
+    else if (subjectText.includes('pak') || subjectText.includes('pakistan')) {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['pak_studies'];
+    }
+    // 4. English
+    else if (subjectText.includes('english')) {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['english'];
+    }
+    // 5. Default
+    else {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['generic'];
     }
 
     $('#studentsContainer').html('<div class="text-center mt-5"><div class="spinner-border text-primary"></div><p class="mt-2 text-muted">Loading students...</p></div>');
@@ -162,31 +312,26 @@ $(function(){
       html += '<div class="table-responsive">';
       html += '<table class="table table-striped table-hover align-middle mb-0">';
       
-      // --- UPDATED TABLE HEADER WITH FATHER NAME ---
       html += '<thead class="table-light"><tr>';
       html += '<th style="width:8%">Roll</th>';
       html += '<th style="width:15%">Name</th>';
-      html += '<th style="width:15%">Father Name</th>'; // Added Column
+      html += '<th style="width:15%">Father Name</th>';
       html += '<th style="width:22%">Input Method</th>';
       html += '<th style="width:30%">Comment</th>';
       html += '<th style="width:10%">Action</th>';
       html += '</tr></thead><tbody>';
 
-      var categories = Object.keys(PREDEFINED_COMMENTS);
+      var categories = Object.keys(CURRENT_ACTIVE_COMMENTS);
+      var dirClass = IS_URDU ? 'text-end' : '';
 
       resp.data.forEach(function(st){
+        console.log(st);
         var commentVal = st.comment ? st.comment : '';
         var safe = $('<div/>').text(commentVal).html();
         
         html += '<tr data-student="'+st.id+'">';
-        
-        // Roll No
         html += '<td class="fw-bold text-center">'+(st.roll_no||'-')+'</td>';
-        
-        // Name
         html += '<td class="fw-bold text-primary">'+$('<div/>').text(st.name).html()+'</td>';
-        
-        // Father Name (Added Data)
         html += '<td>'+$('<div/>').text(st.father_name || '-').html()+'</td>';
         
         // Controls
@@ -201,14 +346,13 @@ $(function(){
         categories.forEach(function(cat){ html += '<option value="'+cat+'">'+cat+'</option>'; });
         html += '</select>';
         
-        html += '<select class="form-select form-select-sm commentList d-none" data-student="'+st.id+'"><option value="">-- Select Comment --</option></select>';
+        var selectClass = IS_URDU ? 'text-end' : '';
+        html += '<select class="form-select form-select-sm commentList d-none '+selectClass+'" data-student="'+st.id+'"><option value="">-- Select Comment --</option></select>';
         html += '</div>';
         html += '</td>';
         
         // Text Area
-        html += '<td><textarea class="form-control commentField" name="comment_'+st.id+'" rows="3" placeholder="Select a comment or type here...">'+safe+'</textarea></td>';
-        
-        // Save Button
+        html += '<td><textarea class="form-control commentField '+dirClass+'" name="comment_'+st.id+'" rows="3" placeholder="Select a comment or type here...">'+safe+'</textarea></td>';
         html += '<td><button class="btn btn-sm btn-success w-100 saveBtn" data-student="'+st.id+'"><i class="bi bi-save"></i> Save</button></td>';
         html += '</tr>';
       });
@@ -236,7 +380,7 @@ $(function(){
     }, 'json');
   });
   
-  // 3. Handle Category Selection
+  // Handle Category Selection
   $(document).on('change', '.commentCategory', function(){
     var studentId = $(this).data('student');
     var category = $(this).val();
@@ -247,8 +391,9 @@ $(function(){
     commentList.addClass('d-none');
     commentField.val(''); 
 
-    if(category && PREDEFINED_COMMENTS[category]){
-      PREDEFINED_COMMENTS[category].forEach(function(comment){
+    // Check against the set determined during "Load Students"
+    if(category && CURRENT_ACTIVE_COMMENTS[category]){
+      CURRENT_ACTIVE_COMMENTS[category].forEach(function(comment){
         var safeComment = $('<div/>').text(comment).html();
         commentList.append('<option value="'+safeComment+'">'+safeComment+'</option>');
       });
@@ -256,14 +401,14 @@ $(function(){
     }
   });
 
-  // 4. Handle Specific Comment Selection
+  // Handle Specific Comment Selection
   $(document).on('change', '.commentList', function(){
     var studentId = $(this).data('student');
     var selectedComment = $(this).val();
     $('.commentField[name="comment_'+studentId+'"]').val(selectedComment);
   });
 
-  // 5. Handle Radio Toggle
+  // Handle Radio Toggle
   $(document).on('change', '.commentTypeRadio', function(){
     var studentId = $(this).closest('tr').data('student');
     var type = $(this).val();
@@ -281,7 +426,7 @@ $(function(){
     }
   });
   
-  // 6. Save Button Logic
+  // Save Button Logic
   $(document).on('click', '.saveBtn', function(e){
     e.preventDefault();
     var tr = $(this).closest('tr');
@@ -306,7 +451,6 @@ $(function(){
       comment: comment
     };
     var btn = $(this);
-    var originalIcon = btn.html();
     
     btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
     
@@ -317,11 +461,11 @@ $(function(){
           btn.prop('disabled', false).addClass('btn-success').removeClass('btn-outline-success').html('<i class="bi bi-save"></i> Save');
         }, 1500);
       } else {
-        btn.prop('disabled', false).html(originalIcon);
+        btn.prop('disabled', false).html('<i class="bi bi-save"></i> Save');
         alert(resp.message || 'Save failed');
       }
     }, 'json').fail(function(){
-      btn.prop('disabled', false).html(originalIcon);
+      btn.prop('disabled', false).html('<i class="bi bi-save"></i> Save');
       alert('A server error occurred. Please try again.');
     });
   });
