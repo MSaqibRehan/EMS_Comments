@@ -1,0 +1,5 @@
+[05-Feb-2026 17:32:04 Asia/Karachi] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot delete or update a parent row: a foreign key constraint fails (`emstiovc_feedback`.`students`, CONSTRAINT `students_ibfk_3` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION) in /home/emstiovc/fb.emsdhk.edu.pk/superadmin/manage_teachers.php:33
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/superadmin/manage_teachers.php(33): mysqli_query()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/superadmin/manage_teachers.php on line 33

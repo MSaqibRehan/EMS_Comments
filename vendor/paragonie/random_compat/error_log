@@ -1,0 +1,252 @@
+[14-Feb-2026 01:45:18 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:45:18 UTC] PHP Stack trace:
+[14-Feb-2026 01:45:18 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:45:18 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:31 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:31 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:31 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:32 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:32 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:32 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:32 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 01:46:32 UTC] PHP Stack trace:
+[14-Feb-2026 01:46:32 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 01:46:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:01:40 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:01:40 UTC] PHP Stack trace:
+[14-Feb-2026 18:01:40 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:01:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:27 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:27 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:27 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:27 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:27 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:27 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:27 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:27 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:28 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:28 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:28 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[14-Feb-2026 18:02:28 UTC] PHP Stack trace:
+[14-Feb-2026 18:02:28 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[14-Feb-2026 18:02:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:55:26 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:55:26 UTC] PHP Stack trace:
+[15-Feb-2026 11:55:26 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:55:26 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:13 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:13 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:13 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:14 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:14 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:14 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:14 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 11:56:14 UTC] PHP Stack trace:
+[15-Feb-2026 11:56:14 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 11:56:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:11:31 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:11:31 UTC] PHP Stack trace:
+[15-Feb-2026 12:11:31 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:11:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:21 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:21 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:21 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:21 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:21 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:21 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:22 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[15-Feb-2026 12:12:22 UTC] PHP Stack trace:
+[15-Feb-2026 12:12:22 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[15-Feb-2026 12:12:22 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:28:47 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:28:47 UTC] PHP Stack trace:
+[16-Feb-2026 08:28:47 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:28:47 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:04 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:04 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:04 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:04 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:55 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:55 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:55 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:55 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:55 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:56 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:56 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:56 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:56 UTC] PHP Warning:  require_once(lib/byte_safe_strings.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3
+[16-Feb-2026 08:29:56 UTC] PHP Stack trace:
+[16-Feb-2026 08:29:56 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:0
+[16-Feb-2026 08:29:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'lib/byte_safe_strings.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/psalm-autoload.php on line 3

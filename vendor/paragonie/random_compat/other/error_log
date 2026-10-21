@@ -1,0 +1,35 @@
+[16-Feb-2026 08:29:04 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:53 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:53 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:54 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:54 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:54 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9
+[16-Feb-2026 08:29:54 UTC] PHP Fatal error:  Uncaught UnexpectedValueException: creating archive "/home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/dist/random_compat.phar" disabled by the php.ini setting phar.readonly in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php:9
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php(9): Phar->__construct()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/vendor/paragonie/random_compat/other/build_phar.php on line 9

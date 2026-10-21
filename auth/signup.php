@@ -1,4 +1,8 @@
 <?php
+
+header("location:login.php");
+exit();
+die();
 require_once __DIR__ . '/../helpers.php';
 $conn = db_connect();
 
@@ -26,7 +30,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
             $name_e = mysqli_real_escape_string($conn, $name);
             $fname_e = mysqli_real_escape_string($conn, $f_name);
-            
+            date_default_timezone_set('Asia/Karachi');
             // Status 0 (Pending), Role 'teacher'
             $q = "INSERT INTO users (name, f_name, email, password, role, status, created_at) 
                   VALUES ('$name_e', '$fname_e', '$email_e', '$hashed_pass', 'teacher', 0, NOW())";
@@ -43,12 +47,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMS Registration</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css">
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
-
+<link rel="icon" type="image/x-icon" href="/assets/images/logo.png">
     <style>
         body, html { margin: 0; padding: 0; height: 100%; background: #60a3bc !important; }
         .user_card {

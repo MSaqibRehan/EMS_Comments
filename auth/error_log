@@ -1,0 +1,23 @@
+[10-Dec-2025 17:02:37 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Access denied for user 'root'@'localhost' (using password: NO) in /home/emstiovc/fb.emsdhk.edu.pk/db.php:7
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/db.php(7): mysqli_connect()
+#1 /home/emstiovc/fb.emsdhk.edu.pk/auth/login.php(3): db_connect()
+#2 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/db.php on line 7
+[10-Dec-2025 18:10:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'emstiovc_feedback.users' doesn't exist in /home/emstiovc/fb.emsdhk.edu.pk/auth/signup.php:20
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/auth/signup.php(20): mysqli_query()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/auth/signup.php on line 20
+[17-Dec-2025 12:12:28 Asia/Karachi] PHP Warning:  require(/vendor/autoload.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php on line 7
+[17-Dec-2025 12:12:28 Asia/Karachi] PHP Stack trace:
+[17-Dec-2025 12:12:28 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php:0
+[17-Dec-2025 12:12:28 Asia/Karachi] PHP Fatal error:  Uncaught Error: Failed opening required '/vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php on line 7
+[17-Dec-2025 12:13:53 Asia/Karachi] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'otp' in 'SET' in /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php:21
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php(21): mysqli_query()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/auth/forgot_password.php on line 21

@@ -11,6 +11,12 @@ while($r = mysqli_fetch_assoc($res)) $activeMonths[] = $r;
 $classes = mysqli_query($conn, "SELECT * FROM classes ORDER BY id");
 $subjects = mysqli_query($conn, "SELECT * FROM subjects ORDER BY title");
 
+// Fetch all subjects once to handle via JavaScript
+$subjects_res = mysqli_query($conn, "SELECT id, title FROM subjects ORDER BY title");
+$allSubjects = [];
+while($s = mysqli_fetch_assoc($subjects_res)) {
+    $allSubjects[] = $s;
+}
 // --- 1. DEFINING COMMENT SETS ---
 
 // Set A: Generic (Standard)
@@ -144,14 +150,42 @@ $englishComments = [
         'He is able to analyze character actions, story plots, and shows strong fluency with reading.'
     ]
 ];
-
+// Set F: Computer Science & ICT (Teacher & Lecturer Perspective)
+$computerComments = [
+    'Excellent' => [
+        'Displays an exceptional grasp of computer science logic and a highly disciplined approach to learning.',
+        'Consistently demonstrates high-level thinking and maturity in all classroom activities.',
+        'An active and respectful participant who frequently enriches classroom discussions with insightful questions.',
+        'Shows great dedication to mastering technical concepts and maintains an exemplary academic record.',
+        'Demonstrates excellent self-discipline and stays focused on complex tasks without supervision.',
+        'A role model for peers, balancing technical proficiency with a polite and professional attitude.'
+    ],
+    'Good' => [
+        'A cooperative student who shows a steady and positive understanding of the computer curriculum.',
+        'Maintains a good balance between academic effort and disciplined classroom behavior.',
+        'Follows instructions well and shows a respectful attitude towards the learning environment.',
+        'Punctual and consistent in completing classroom exercises and theoretical assignments.',
+        'Demonstrates reliable technical skills and a willing attitude to improve further.',
+        'Displays steady progress and a respectful, attentive manner during every lesson.'
+    ],
+    'Needs Improvement' => [
+        'Needs to improve focus and reduce distractions to better understand the core technical concepts.',
+        'Academic performance is hindered by inconsistent participation and a lack of concentration in class.',
+        'Should strive to be more punctual and attentive during theoretical explanations.',
+        'Needs to adopt a more proactive attitude toward completing classroom tasks on time.',
+        'Encouraged to show more respect for classroom discipline and follow established instructions.',
+        'Requires frequent reminders to stay on task and avoid wasting valuable lesson time.'
+    ]
+];
 // Bundle them for JavaScript
+// Update your bundle to include the new set
 $allCommentsData = [
     'generic' => $genericComments,
     'science' => $scienceComments,
     'urdu'    => $urduComments,
     'pak_studies' => $pakStudiesComments,
-    'english' => $englishComments
+    'english' => $englishComments,
+    'computer' => $computerComments 
 ];
 ?>
 
@@ -203,14 +237,11 @@ $allCommentsData = [
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label fw-bold">Subject</label>
-            <select id="subject_id" name="subject_id" class="form-select" required>
-              <option value="">-- Select Subject --</option>
-              <?php while($s=mysqli_fetch_assoc($subjects)): ?>
-                <option value="<?=$s['id']?>"><?=htmlspecialchars($s['title'])?></option>
-              <?php endwhile; ?>
-            </select>
-          </div>
+  <label class="form-label fw-bold">Subject</label>
+  <select id="subject_id" name="subject_id" class="form-select" required>
+    <option value="">-- Select Class First --</option>
+  </select>
+</div>
           <div class="col-12 text-end">
             <button id="loadStudents" class="btn btn-primary px-4">
                 <i class="bi bi-search"></i> Load Students
@@ -234,21 +265,68 @@ const ALL_COMMENTS_DATA = <?= json_encode($allCommentsData) ?>;
 let CURRENT_ACTIVE_COMMENTS = {}; // Will hold the set selected based on subject
 let IS_URDU = false;
 
+const ALL_SUBJECT_LIST = <?= json_encode($allSubjects) ?>; // New list of all subjects
 $(function(){
-  
-  // Load Sections
-  $('#class_id').on('change', function(){
-    var class_id = $(this).val();
-    $('#section_id').html('<option value="">All Sections</option>');
-    if(!class_id) return;
-    $.get('../ajax_get_sections.php', { class_id: class_id }, function(resp){
-      if(resp.success){
-        resp.data.forEach(function(s){
-          $('#section_id').append('<option value="'+s.id+'">'+s.title+'</option>');
+
+$('#class_id').on('change', function() {
+    const classId = $(this).val();
+    const classText = $(this).find('option:selected').text().toLowerCase();
+    const subjectDropdown = $('#subject_id');
+    const sectionDropdown = $('#section_id');
+
+    // 1. Reset dropdowns immediately
+    subjectDropdown.html('<option value="">-- Select Subject --</option>');
+    sectionDropdown.html('<option value="">All Sections</option>');
+
+    if (!classId) return;
+
+    // 2. Single AJAX call for Sections
+    $.get('../ajax_get_sections.php', { class_id: classId }, function(resp) {
+      if (resp.success) {
+        resp.data.forEach(s => {
+          sectionDropdown.append(`<option value="${s.id}">${s.title}</option>`);
         });
       }
     }, 'json');
+
+    // 3. Filter Subjects based on Class Title
+   let allowedKeywords = [];
+
+if (classText.includes('class 9') || classText.includes('class 10')) {
+    allowedKeywords = ['islam', 'urdu', 'pakistan', 'math', 'english', 'computer', 'bio', 'physics', 'chemistry'];
+}
+else if (classText.includes('class 8')) {
+    allowedKeywords = ['islam', 'urdu', 'social', 'math', 'english', 'sindhi', 'computer', 'bio', 'physics', 'chemistry'];
+}
+else if (classText.includes('class 5') || classText.includes('class 6') || classText.includes('class 7')) {
+    allowedKeywords = ['islam', 'urdu', 'social', 'science', 'math', 'english', 'sindhi', 'computer'];
+}
+else if (classText.includes('class 3') || classText.includes('class 4')) {
+    allowedKeywords = ['islam', 'urdu', 'social', 'science', 'math', 'english', 'sindhi'];
+}
+else if (classText.includes('class 1') || classText.includes('class 2')) {
+    allowedKeywords = ['islam', 'urdu', 'social', 'science', 'math', 'english'];
+}
+else if (classText.includes('k.g') || classText.includes('nursery') || classText.includes('pre')) {
+    allowedKeywords = ['english', 'urdu', 'math', 'information', 'islam'];
+}
+
+    // Populate the subject dropdown
+    ALL_SUBJECT_LIST.forEach(function(sub) {
+      const subTitle = sub.title.toLowerCase();
+      const isAllowed = allowedKeywords.some(keyword => subTitle.includes(keyword));
+      if (isAllowed) {
+        subjectDropdown.append(`<option value="${sub.id}">${sub.title}</option>`);
+      }
+    });
   });
+    // B. Filter Subjects based on Class Title
+   // B. Filter Subjects based on Class Title (Corrected Order)
+
+
+   
+  
+  
 
   // Load Students & Setup Comments
   $('#loadStudents').on('click', function(e){
@@ -286,6 +364,10 @@ $(function(){
     // 4. English
     else if (subjectText.includes('english')) {
         CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['english'];
+    }
+    // 4. English
+    else if (subjectText.includes('computer')) {
+        CURRENT_ACTIVE_COMMENTS = ALL_COMMENTS_DATA['computer'];
     }
     // 5. Default
     else {

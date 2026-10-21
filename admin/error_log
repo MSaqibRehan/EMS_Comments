@@ -1,0 +1,110 @@
+[03-Feb-2026 22:39:05 Asia/Karachi] PHP Warning:  Undefined variable $classes in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[03-Feb-2026 22:39:05 Asia/Karachi] PHP Stack trace:
+[03-Feb-2026 22:39:05 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:0
+[03-Feb-2026 22:39:05 Asia/Karachi] PHP Fatal error:  Uncaught TypeError: mysqli_data_seek(): Argument #1 ($result) must be of type mysqli_result, null given in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:192
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php(192): mysqli_data_seek()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[03-Feb-2026 23:08:23 Asia/Karachi] PHP Warning:  Undefined variable $classes in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[03-Feb-2026 23:08:23 Asia/Karachi] PHP Stack trace:
+[03-Feb-2026 23:08:23 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:0
+[03-Feb-2026 23:08:23 Asia/Karachi] PHP Fatal error:  Uncaught TypeError: mysqli_data_seek(): Argument #1 ($result) must be of type mysqli_result, null given in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:192
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php(192): mysqli_data_seek()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[04-Feb-2026 01:24:51 Asia/Karachi] PHP Warning:  Undefined variable $classes in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[04-Feb-2026 01:24:51 Asia/Karachi] PHP Stack trace:
+[04-Feb-2026 01:24:51 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:0
+[04-Feb-2026 01:24:51 Asia/Karachi] PHP Fatal error:  Uncaught TypeError: mysqli_data_seek(): Argument #1 ($result) must be of type mysqli_result, null given in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:192
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php(192): mysqli_data_seek()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[04-Feb-2026 01:24:57 Asia/Karachi] PHP Warning:  Undefined variable $classes in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[04-Feb-2026 01:24:57 Asia/Karachi] PHP Stack trace:
+[04-Feb-2026 01:24:57 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:0
+[04-Feb-2026 01:24:57 Asia/Karachi] PHP Fatal error:  Uncaught TypeError: mysqli_data_seek(): Argument #1 ($result) must be of type mysqli_result, null given in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php:192
+Stack trace:
+#0 /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php(192): mysqli_data_seek()
+#1 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/manage_students.php on line 192
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Undefined variable $st in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 24
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 24
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Undefined variable $st in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 25
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 25
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Undefined variable $report in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 28
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 28
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Undefined variable $month_name in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 29
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Undefined variable $report in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 35
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 35
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[04-Feb-2026 18:54:19 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 35
+[04-Feb-2026 18:54:19 UTC] PHP Stack trace:
+[04-Feb-2026 18:54:19 UTC] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP Warning:  Undefined array key "month_entry" in /home/emstiovc/fb.emsdhk.edu.pk/admin/generate_report.php on line 13
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP Stack trace:
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/generate_report.php:0
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP Warning:  Undefined array key "class_id" in /home/emstiovc/fb.emsdhk.edu.pk/admin/generate_report.php on line 14
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP Stack trace:
+[05-Feb-2026 00:12:52 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/generate_report.php:0
+[05-Feb-2026 00:18:46 Asia/Karachi] PHP Warning:  require_once(/home/emstiovc/fb.emsdhk.edu.pk/admin/../../vendor/autoload.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 4
+[05-Feb-2026 00:18:46 Asia/Karachi] PHP Stack trace:
+[05-Feb-2026 00:18:46 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[05-Feb-2026 00:18:46 Asia/Karachi] PHP Fatal error:  Uncaught Error: Failed opening required '/home/emstiovc/fb.emsdhk.edu.pk/admin/../../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 4
+[05-Feb-2026 00:19:00 Asia/Karachi] PHP Warning:  require_once(/home/emstiovc/fb.emsdhk.edu.pk/admin/../../vendor/autoload.php): Failed to open stream: No such file or directory in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 4
+[05-Feb-2026 00:19:00 Asia/Karachi] PHP Stack trace:
+[05-Feb-2026 00:19:00 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:0
+[05-Feb-2026 00:19:00 Asia/Karachi] PHP Fatal error:  Uncaught Error: Failed opening required '/home/emstiovc/fb.emsdhk.edu.pk/admin/../../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 4
+[05-Feb-2026 00:20:49 Asia/Karachi] PHP Fatal error:  Uncaught Error: Class "Dompdf\Options" not found in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:97
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 97
+[05-Feb-2026 00:21:48 Asia/Karachi] PHP Fatal error:  Uncaught Error: Class "Dompdf\Options" not found in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:102
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 102
+[05-Feb-2026 00:23:20 Asia/Karachi] PHP Fatal error:  Uncaught Error: Class "Dompdf\Options" not found in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:103
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 103
+[05-Feb-2026 00:29:38 Asia/Karachi] PHP Fatal error:  Uncaught Error: Class "Dompdf\Options" not found in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:103
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 103
+[05-Feb-2026 00:31:06 Asia/Karachi] PHP Fatal error:  Uncaught Error: Class "Dompdf\Options" not found in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php:103
+Stack trace:
+#0 {main}
+  thrown in /home/emstiovc/fb.emsdhk.edu.pk/admin/export_pdf.php on line 103
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP Warning:  Undefined variable $user in /home/emstiovc/fb.emsdhk.edu.pk/includes/sidebar.php on line 6
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP Stack trace:
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/student_history.php:0
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP   2. include() /home/emstiovc/fb.emsdhk.edu.pk/admin/student_history.php:20
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP Warning:  Trying to access array offset on value of type null in /home/emstiovc/fb.emsdhk.edu.pk/includes/sidebar.php on line 6
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP Stack trace:
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP   1. {main}() /home/emstiovc/fb.emsdhk.edu.pk/admin/student_history.php:0
+[06-Feb-2026 01:39:39 Asia/Karachi] PHP   2. include() /home/emstiovc/fb.emsdhk.edu.pk/admin/student_history.php:20

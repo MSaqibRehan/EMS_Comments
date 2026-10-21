@@ -1,25 +1,43 @@
 <?php
+date_default_timezone_set('Asia/Karachi'); 
+
 require_once __DIR__ . '/../helpers.php';
 $conn = db_connect();
 
+function log_action($conn, $user_id, $email, $action) {
+    $ip = $_SERVER['REMOTE_ADDR'];
+    $agent = mysqli_real_escape_string($conn, $_SERVER['HTTP_USER_AGENT']);
+    $user_id = $user_id ? $user_id : 'NULL';
+    
+    // 2. Capture the current time in Pakistan format
+    $current_time = date('Y-m-d H:i:s');
+    
+    $log_q = "INSERT INTO user_logs (user_id, email, action, ip_address, user_agent, created_at) 
+              VALUES ($user_id, '$email', '$action', '$ip', '$agent', '$current_time')";
+    mysqli_query($conn, $log_q);
+}
 $error = '';
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $email = trim($_POST['email'] ?? '');
     $pass = $_POST['password'] ?? '';
     
     $email_e = mysqli_real_escape_string($conn, $email);
-    // Select status as well
-    $q = "SELECT id,name,password,role,status FROM users WHERE email='$email_e' LIMIT 1";
+    $q = "SELECT id, name, password, role, status FROM users WHERE email='$email_e' LIMIT 1";
     $r = mysqli_query($conn, $q);
     
     if($r && mysqli_num_rows($r) == 1){
         $row = mysqli_fetch_assoc($r);
+        
         if(password_verify($pass, $row['password'])){
             
-            // CHECK STATUS: If 0, deny access
             if($row['status'] == 0){
                 $error = 'Your account is pending Admin approval.';
+                // LOG: Pending Access
+                log_action($conn, $row['id'], $email_e, 'login_pending');
             } else {
+                // LOG: Success
+                log_action($conn, $row['id'], $email_e, 'login_success');
+
                 $_SESSION['user_id'] = $row['id'];
                 $_SESSION['user_name'] = $row['name'];
                 $_SESSION['user_role'] = $row['role'];
@@ -31,20 +49,28 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             }
         } else {
             $error = 'Invalid credentials';
+            // LOG: Failed Password
+            log_action($conn, $row['id'], $email_e, 'login_failed_password');
         }
     } else {
         $error = 'Invalid credentials';
+        // LOG: Unknown User
+        log_action($conn, null, $email_e, 'login_failed_unknown_email');
     }
 }
 ?>
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMS Login</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css">
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+     <link rel="icon" type="image/x-icon" href="/assets/images/logo.png">
+
     <style>
         body, html { margin: 0; padding: 0; height: 100%; background: #60a3bc !important; }
         .user_card {
@@ -107,11 +133,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                     </form>
                 </div>
                 <div class="mt-4">
+                    <!--<div class="d-flex justify-content-center links">-->
+                    <!--    Don't have an account? <a href="signup.php" class="ml-2">Sign Up</a>-->
+                    <!--</div>-->
                     <div class="d-flex justify-content-center links">
-                        Don't have an account? <a href="signup.php" class="ml-2">Sign Up</a>
-                    </div>
-                    <div class="d-flex justify-content-center links">
-                        <a href="#">Forgot your password?</a>
+                        <a href="/auth/forgot_password.php">Forgot your password?</a>
                     </div>
                 </div>
             </div>

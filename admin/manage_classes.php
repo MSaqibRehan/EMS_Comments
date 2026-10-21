@@ -20,6 +20,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $classes = mysqli_query($conn, "SELECT * FROM classes ORDER BY id DESC");
 $sections = mysqli_query($conn, "SELECT s.id, s.title, c.title as class_title FROM sections s JOIN classes c ON s.class_id=c.id ORDER BY s.id DESC");
+
+// --- FETCH SECTIONS WITH TOTAL STUDENT COUNT ---
+// We use LEFT JOIN so sections appear even if they have 0 students.
+$section_query = "SELECT 
+                    s.id, 
+                    s.title, 
+                    c.title as class_title, 
+                    COUNT(st.id) as total_students
+                  FROM sections s
+                  JOIN classes c ON s.class_id = c.id
+                  LEFT JOIN students st ON s.id = st.section_id
+                  GROUP BY s.id, s.title, c.title
+                  ORDER BY s.id DESC";
+
+$sections = mysqli_query($conn, $section_query);
 ?>
 
 <?php include '../includes/header.php'; ?>
@@ -79,23 +94,30 @@ $sections = mysqli_query($conn, "SELECT s.id, s.title, c.title as class_title FR
       <div class="card-body">
         <h5>Existing Sections</h5>
         <table id="sectionTable" class="table table-striped table-bordered align-middle">
-          <thead class="table-light">
-            <tr>
-              <th>ID</th>
-              <th>Section</th>
-              <th>Class</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php while ($s = mysqli_fetch_assoc($sections)): ?>
-              <tr>
-                <td><?= $s['id'] ?></td>
-                <td><?= htmlspecialchars($s['title']) ?></td>
-                <td><?= htmlspecialchars($s['class_title']) ?></td>
-              </tr>
-            <?php endwhile; ?>
-          </tbody>
-        </table>
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Section Name</th>
+          <th>Class Name</th>
+          <th class="text-center">Total Students</th> </tr>
+      </thead>
+      <tbody>
+        <?php while ($s = mysqli_fetch_assoc($sections)): ?>
+          <tr>
+            <td><?= $s['id'] ?></td>
+            <td><strong><?= htmlspecialchars($s['title']) ?></strong></td>
+            <td><?= htmlspecialchars($s['class_title']) ?></td>
+            <td class="text-center">
+              <?php if ($s['total_students'] > 0): ?>
+                <span class="badge rounded-pill bg-primary"><?= $s['total_students'] ?></span>
+              <?php else: ?>
+                <span class="badge rounded-pill bg-light text-muted border">0</span>
+              <?php endif; ?>
+            </td>
+          </tr>
+        <?php endwhile; ?>
+      </tbody>
+    </table>
       </div>
     </div>
 

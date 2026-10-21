@@ -6,6 +6,7 @@
     <title>EMS Comments System</title>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/main.min.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/logo.png">
     
   </head>
   <body class="app sidebar-mini">
@@ -19,6 +20,10 @@
           <ul class="dropdown-menu settings-menu dropdown-menu-right">
             <!-- <li><a class="dropdown-item" href="page-user.html"><i class="bi bi-gear me-2 fs-5"></i> Settings</a></li> -->
             <!-- <li><a class="dropdown-item" href="page-user.html"><i class="bi bi-person me-2 fs-5"></i> Profile</a></li> -->
+              <li><a class="dropdown-item" href="../teacher/profile.php">
+              <i class="bi bi-person me-2 fs-5"></i> My Profile
+            </a></li>
+ 
             <li><a class="dropdown-item" href="../auth/logout.php"><i class="bi bi-box-arrow-right me-2 fs-5"></i> Logout</a></li>
           </ul>
         </li>
